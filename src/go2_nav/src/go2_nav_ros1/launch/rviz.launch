@@ -1,0 +1,4 @@
+<launch>
+  <node pkg="rviz" type="rviz" name="rviz"
+        args="-d $(find go2_nav_ros1)/rviz/go2_nav.rviz" output="screen"/>
+</launch>

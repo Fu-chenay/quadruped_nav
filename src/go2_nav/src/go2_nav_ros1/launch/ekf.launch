@@ -1,0 +1,7 @@
+<launch>
+  <arg name="config" default="$(find go2_nav_ros1)/config/ekf.yaml"/>
+  <node pkg="robot_localization" type="ekf_localization_node"
+        name="ekf_localization" output="screen">
+    <rosparam file="$(arg config)" command="load"/>
+  </node>
+</launch>

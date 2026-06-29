@@ -1,0 +1,24 @@
+<launch>
+  <arg name="scan_in" default="/scan_raw"/>
+  <arg name="scan_out" default="/scan"/>
+  <arg name="odom_in" default="/odom_raw"/>
+  <arg name="odom_out" default="/odom"/>
+  <arg name="cmd_vel_in" default="/cmd_vel"/>
+  <arg name="cmd_vel_out" default="/go2/cmd_vel"/>
+  <arg name="scan_frame" default=""/>
+  <arg name="odom_frame" default=""/>
+  <arg name="base_frame" default=""/>
+
+  <node pkg="go2_nav_ros1" type="go2_standard_interface.py"
+        name="go2_standard_interface" output="screen">
+    <param name="scan_in" value="$(arg scan_in)"/>
+    <param name="scan_out" value="$(arg scan_out)"/>
+    <param name="odom_in" value="$(arg odom_in)"/>
+    <param name="odom_out" value="$(arg odom_out)"/>
+    <param name="cmd_vel_in" value="$(arg cmd_vel_in)"/>
+    <param name="cmd_vel_out" value="$(arg cmd_vel_out)"/>
+    <param name="scan_frame" value="$(arg scan_frame)"/>
+    <param name="odom_frame" value="$(arg odom_frame)"/>
+    <param name="base_frame" value="$(arg base_frame)"/>
+  </node>
+</launch>

@@ -1,0 +1,37 @@
+DWAPlannerROS:
+  max_vel_x: 0.35
+  min_vel_x: 0.0
+  max_vel_y: 0.0
+  min_vel_y: 0.0
+  max_vel_trans: 0.35
+  min_vel_trans: 0.05
+  max_vel_theta: 0.6
+  min_vel_theta: 0.05
+
+  acc_lim_x: 0.35
+  acc_lim_y: 0.0
+  acc_lim_theta: 0.6
+
+  xy_goal_tolerance: 0.20
+  yaw_goal_tolerance: 0.40
+  latch_xy_goal_tolerance: true
+
+  sim_time: 1.8
+  sim_granularity: 0.025
+  angular_sim_granularity: 0.025
+  vx_samples: 8
+  vy_samples: 1
+  vtheta_samples: 32
+
+  path_distance_bias: 32.0
+  goal_distance_bias: 20.0
+  occdist_scale: 1.2
+  forward_point_distance: 0.25
+  stop_time_buffer: 0.3
+  scaling_speed: 0.25
+  max_scaling_factor: 0.2
+
+  holonomic_robot: false
+  publish_traj_pc: true
+  publish_cost_grid_pc: true
+  prune_plan: true

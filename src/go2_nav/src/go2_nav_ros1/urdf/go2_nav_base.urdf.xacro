@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="$(arg robot_name)">
+  <xacro:arg name="robot_name" default="go2_nav"/>
+  <xacro:arg name="base_frame" default="base_link"/>
+  <xacro:arg name="lidar_xyz" default="0.25 0 0.33"/>
+  <xacro:arg name="lidar_rpy" default="0 0 0"/>
+  <xacro:arg name="imu_xyz" default="0 0 0.12"/>
+  <xacro:arg name="imu_rpy" default="0 0 0"/>
+
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_to_base_link" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="$(arg base_frame)"/>
+    <origin xyz="0 0 0.20" rpy="0 0 0"/>
+  </joint>
+
+  <link name="$(arg base_frame)">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.70 0.32 0.22"/>
+      </geometry>
+      <material name="go2_gray">
+        <color rgba="0.40 0.42 0.44 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.70 0.32 0.22"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="15.0"/>
+      <origin xyz="0 0 0"/>
+      <inertia ixx="0.30" ixy="0" ixz="0" iyy="0.70" iyz="0" izz="0.85"/>
+    </inertial>
+  </link>
+
+  <link name="lidar_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.055" length="0.045"/>
+      </geometry>
+      <material name="lidar_black">
+        <color rgba="0.02 0.02 0.02 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="base_to_lidar" type="fixed">
+    <parent link="$(arg base_frame)"/>
+    <child link="lidar_link"/>
+    <origin xyz="$(arg lidar_xyz)" rpy="$(arg lidar_rpy)"/>
+  </joint>
+
+  <link name="imu_link"/>
+  <joint name="base_to_imu" type="fixed">
+    <parent link="$(arg base_frame)"/>
+    <child link="imu_link"/>
+    <origin xyz="$(arg imu_xyz)" rpy="$(arg imu_rpy)"/>
+  </joint>
+</robot>

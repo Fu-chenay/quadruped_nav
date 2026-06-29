@@ -1,0 +1,30 @@
+<launch>
+  <arg name="cloud_topic" default="/points_raw"/>
+  <arg name="scan_topic" default="/scan"/>
+  <arg name="target_frame" default="lidar_link"/>
+  <arg name="min_height" default="-0.20"/>
+  <arg name="max_height" default="0.40"/>
+  <arg name="angle_min" default="-3.14159"/>
+  <arg name="angle_max" default="3.14159"/>
+  <arg name="angle_increment" default="0.0087"/>
+  <arg name="range_min" default="0.12"/>
+  <arg name="range_max" default="10.0"/>
+
+  <node pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node"
+        name="pointcloud_to_laserscan" output="screen">
+    <remap from="cloud_in" to="$(arg cloud_topic)"/>
+    <remap from="scan" to="$(arg scan_topic)"/>
+    <param name="target_frame" value="$(arg target_frame)"/>
+    <param name="transform_tolerance" value="0.05"/>
+    <param name="min_height" value="$(arg min_height)"/>
+    <param name="max_height" value="$(arg max_height)"/>
+    <param name="angle_min" value="$(arg angle_min)"/>
+    <param name="angle_max" value="$(arg angle_max)"/>
+    <param name="angle_increment" value="$(arg angle_increment)"/>
+    <param name="scan_time" value="0.1"/>
+    <param name="range_min" value="$(arg range_min)"/>
+    <param name="range_max" value="$(arg range_max)"/>
+    <param name="use_inf" value="true"/>
+    <param name="inf_epsilon" value="1.0"/>
+  </node>
+</launch>

@@ -1,0 +1,20 @@
+<launch>
+  <arg name="input_topic" default="/cmd_vel_nav"/>
+  <arg name="output_topic" default="/cmd_vel"/>
+  <arg name="max_linear_x" default="0.35"/>
+  <arg name="max_reverse_x" default="0.15"/>
+  <arg name="max_linear_y" default="0.0"/>
+  <arg name="max_angular_z" default="0.6"/>
+  <arg name="require_enable" default="false"/>
+
+  <node pkg="go2_nav_ros1" type="cmd_vel_safety_filter.py"
+        name="cmd_vel_safety_filter" output="screen">
+    <param name="input_topic" value="$(arg input_topic)"/>
+    <param name="output_topic" value="$(arg output_topic)"/>
+    <param name="max_linear_x" value="$(arg max_linear_x)"/>
+    <param name="max_reverse_x" value="$(arg max_reverse_x)"/>
+    <param name="max_linear_y" value="$(arg max_linear_y)"/>
+    <param name="max_angular_z" value="$(arg max_angular_z)"/>
+    <param name="require_enable" value="$(arg require_enable)"/>
+  </node>
+</launch>

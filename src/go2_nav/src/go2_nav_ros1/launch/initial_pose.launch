@@ -1,0 +1,12 @@
+<launch>
+  <arg name="x" default="0.0"/>
+  <arg name="y" default="0.0"/>
+  <arg name="yaw" default="0.0"/>
+
+  <node pkg="go2_nav_ros1" type="initial_pose_publisher.py"
+        name="initial_pose_publisher" output="screen">
+    <param name="x" value="$(arg x)"/>
+    <param name="y" value="$(arg y)"/>
+    <param name="yaw" value="$(arg yaw)"/>
+  </node>
+</launch>

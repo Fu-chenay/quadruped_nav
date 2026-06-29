@@ -1,0 +1,31 @@
+# ROS build artifacts
+build/
+devel/
+install/
+
+# ROS logs
+.ros*/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# ROS bags
+*.bag
+
+# Catkin tools
+.catkin_tools/
+
+# Backup
+backup/
+
+# Swap files
+*.swp
+*.swo
+*~

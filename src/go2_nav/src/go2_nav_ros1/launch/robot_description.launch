@@ -1,0 +1,10 @@
+<launch>
+  <arg name="robot_name" default="go2_nav"/>
+  <arg name="base_frame" default="base_link"/>
+
+  <param name="robot_description"
+         command="$(find xacro)/xacro '$(find go2_nav_ros1)/urdf/go2_nav_wrapper.urdf.xacro'"/>
+
+  <node pkg="robot_state_publisher" type="robot_state_publisher"
+        name="robot_state_publisher" output="screen"/>
+</launch>

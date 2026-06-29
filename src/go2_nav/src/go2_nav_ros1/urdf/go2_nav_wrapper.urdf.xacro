@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="go2_nav">
+  <xacro:arg name="lidar_xyz" default="0.25 0 0.33"/>
+  <xacro:arg name="lidar_rpy" default="0 0 0"/>
+
+  <!-- 导航系统根节点 -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_to_base_link" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.20" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- Unitree Go2 完整模型 -->
+  <xacro:include filename="$(find go2_description)/xacro/robot.xacro"/>
+
+  <!-- 将 Go2 模型的 base 连接到导航的 base_link -->
+  <joint name="nav_to_go2" type="fixed">
+    <parent link="base_link"/>
+    <child link="base"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 激光雷达 -->
+  <link name="lidar_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.055" length="0.045"/>
+      </geometry>
+      <material name="lidar_black">
+        <color rgba="0.02 0.02 0.02 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="trunk_to_lidar" type="fixed">
+    <parent link="trunk"/>
+    <child link="lidar_link"/>
+    <origin xyz="$(arg lidar_xyz)" rpy="$(arg lidar_rpy)"/>
+  </joint>
+</robot>

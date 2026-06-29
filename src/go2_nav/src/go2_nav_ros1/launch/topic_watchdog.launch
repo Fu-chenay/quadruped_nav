@@ -1,0 +1,7 @@
+<launch>
+  <node pkg="go2_nav_ros1" type="topic_watchdog.py"
+        name="topic_watchdog" output="screen">
+    <rosparam param="topics">[/scan, /odom, /tf, /cmd_vel]</rosparam>
+    <param name="timeout" value="1.0"/>
+  </node>
+</launch>

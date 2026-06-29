@@ -1,0 +1,11 @@
+<launch>
+  <arg name="waypoint_file" default="$(find go2_nav_ros1)/config/waypoints_lab.yaml"/>
+  <arg name="loop" default="false"/>
+  <arg name="goal_timeout" default="90.0"/>
+
+  <node pkg="go2_nav_ros1" type="waypoint_nav.py" name="waypoint_nav" output="screen">
+    <param name="waypoint_file" value="$(arg waypoint_file)"/>
+    <param name="loop" value="$(arg loop)"/>
+    <param name="goal_timeout" value="$(arg goal_timeout)"/>
+  </node>
+</launch>

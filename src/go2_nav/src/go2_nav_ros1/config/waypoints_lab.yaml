@@ -1,0 +1,13 @@
+waypoints:
+  - name: start_front
+    x: 1.0
+    y: 0.0
+    yaw: 0.0
+  - name: left_side
+    x: 1.0
+    y: 1.0
+    yaw: 1.57
+  - name: return
+    x: 0.0
+    y: 0.0
+    yaw: 3.14

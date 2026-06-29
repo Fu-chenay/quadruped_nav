@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+build/
+devel/
+install/
+logs/
+.catkin_tools/
+.ros/
+.catkin_workspace
+src/CMakeLists.txt
